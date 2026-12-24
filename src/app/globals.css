@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--color-near-black);
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-near-black);
+    color: var(--color-ivory);
+    overflow-x: clip;
+    min-height: 100dvh;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: rgba(216, 155, 168, 0.35);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+  }
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Subtle organic film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Warm cotton paper texture for ivory sections */
+.paper-surface {
+  background-color: var(--color-ivory);
+  background-image: radial-gradient(
+      circle at 18% 12%,
+      rgba(233, 213, 181, 0.28),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 85% 84%,
+      rgba(242, 204, 210, 0.22),
+      transparent 52%
+    );
+  color: var(--color-near-black);
+}
+
+/* Subtle editorial dark burgundy ambient glow */
+.wine-surface {
+  background-color: var(--color-burgundy);
+  background-image: radial-gradient(
+      circle at 22% 18%,
+      rgba(122, 48, 71, 0.34),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 82% 78%,
+      rgba(233, 213, 181, 0.08),
+      transparent 48%
+    );
+  color: var(--color-ivory);
+}
+
+/* Soft vignette for cinematic frames */
+.vignette-overlay {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(16, 9, 13, 0.62) 100%
+  );
+}
+
+/* Thin editorial hairline */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(233, 213, 181, 0.35) 20%,
+    rgba(233, 213, 181, 0.35) 80%,
+    transparent
+  );
+}
+
+.editorial-rule-dark {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(122, 48, 71, 0.24) 20%,
+    rgba(122, 48, 71, 0.24) 80%,
+    transparent
+  );
+}
+
+/* Safe area padding helper */
+.safe-px {
+  padding-left: max(var(--container-px), env(safe-area-inset-left));
+  padding-right: max(var(--container-px), env(safe-area-inset-right));
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3.4s var(--ease-editorial) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-gentle-float {
+    animation: none !important;
+  }
+}

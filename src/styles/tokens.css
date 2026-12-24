@@ -1,0 +1,55 @@
+:root {
+  /* Color System */
+  --color-burgundy: #260d17;
+  --color-burgundy-deep: #1a0910;
+  --color-rose: #7a3047;
+  --color-dusty-pink: #d89ba8;
+  --color-blush: #f2ccd2;
+  --color-ivory: #fff7f0;
+  --color-ivory-warm: #f8ede3;
+  --color-champagne: #e9d5b5;
+  --color-near-black: #160f13;
+  --color-muted-dark: #b8a5aa;
+  --color-muted-light: #6d4e57;
+
+  /* Semantic Surfaces & Borders */
+  --surface-dark: var(--color-near-black);
+  --surface-wine: var(--color-burgundy);
+  --surface-paper: var(--color-ivory);
+  --surface-paper-alt: var(--color-ivory-warm);
+  --border-dark: rgba(233, 213, 181, 0.16);
+  --border-light: rgba(122, 48, 71, 0.18);
+
+  /* Typography */
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+
+  /* Fluid Spacing & Layout */
+  --section-py: clamp(4.5rem, 8vw, 8.5rem);
+  --container-px: clamp(1.25rem, 4vw, 3.5rem);
+  --max-width-editorial: 76rem;
+  --max-width-reading: 44rem;
+
+  /* Radii */
+  --radius-sharp: 2px;
+  --radius-soft: 6px;
+  --radius-card: 10px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-print: 0 18px 44px -18px rgba(22, 15, 19, 0.42),
+    0 2px 10px -2px rgba(22, 15, 19, 0.18);
+  --shadow-paper: 0 28px 65px -24px rgba(16, 7, 11, 0.65),
+    0 4px 16px -4px rgba(16, 7, 11, 0.35);
+  --shadow-envelope: 0 16px 38px -16px rgba(38, 13, 23, 0.22),
+    0 1px 4px rgba(38, 13, 23, 0.08);
+
+  /* Motion Tokens */
+  --duration-fast: 200ms;
+  --duration-standard: 450ms;
+  --duration-slow: 800ms;
+  --duration-cinematic: 1200ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
