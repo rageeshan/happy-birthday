@@ -33,6 +33,7 @@ export function SmoothScrollProvider({
   children: React.ReactNode;
 }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const lockedRef = useRef<boolean>(false);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -54,6 +55,11 @@ export function SmoothScrollProvider({
 
     lenisRef.current = lenis;
 
+    // Respect lock state if a child effect (e.g. EntranceExperience) already locked before Lenis initialized
+    if (lockedRef.current) {
+      lenis.stop();
+    }
+
     const handleScroll = () => {
       ScrollTrigger.update();
     };
@@ -66,9 +72,9 @@ export function SmoothScrollProvider({
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Pause animation loop when tab is hidden to save battery
+    // Pause animation loop when tab is hidden, and keep stopped if currently locked
     const handleVisibility = () => {
-      if (document.hidden) {
+      if (document.hidden || lockedRef.current) {
         lenis.stop();
       } else {
         lenis.start();
@@ -100,6 +106,8 @@ export function SmoothScrollProvider({
 
   const scrollTo = useCallback(
     (target: string | number | HTMLElement, offset = 0) => {
+      if (lockedRef.current) return;
+
       if (lenisRef.current) {
         lenisRef.current.scrollTo(target, { offset, duration: 1.2 });
         return;
@@ -120,6 +128,8 @@ export function SmoothScrollProvider({
   );
 
   const setLocked = useCallback((locked: boolean) => {
+    lockedRef.current = locked;
+
     if (lenisRef.current) {
       if (locked) {
         lenisRef.current.stop();
@@ -127,8 +137,20 @@ export function SmoothScrollProvider({
         lenisRef.current.start();
       }
     }
+
     if (typeof document !== "undefined") {
-      document.body.style.overflow = locked ? "hidden" : "";
+      const overflowValue = locked ? "hidden" : "";
+      const overscrollValue = locked ? "none" : "";
+      document.documentElement.style.overflow = overflowValue;
+      document.documentElement.style.overscrollBehavior = overscrollValue;
+      document.body.style.overflow = overflowValue;
+      document.body.style.overscrollBehavior = overscrollValue;
+    }
+
+    if (!locked) {
+      window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
     }
   }, []);
 

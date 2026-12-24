@@ -32,7 +32,33 @@ export function EntranceExperience({
 
   useEffect(() => {
     setLocked(isShowing);
-    return () => setLocked(false);
+    if (!isShowing) return;
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+
+    const blockScrollKeys = (e: KeyboardEvent) => {
+      if (
+        e.key === "ArrowDown" ||
+        e.key === "ArrowUp" ||
+        e.key === "PageDown" ||
+        e.key === "PageUp" ||
+        e.key === "Home" ||
+        e.key === "End"
+      ) {
+        e.preventDefault();
+      } else if (
+        e.key === " " &&
+        (e.target as HTMLElement | null)?.tagName !== "BUTTON"
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    window.addEventListener("keydown", blockScrollKeys);
+    return () => {
+      window.removeEventListener("keydown", blockScrollKeys);
+      setLocked(false);
+    };
   }, [isShowing, setLocked]);
 
   useEffect(() => {
@@ -99,7 +125,9 @@ export function EntranceExperience({
             duration: prefersReduced ? 0.1 : 0.85,
             ease: MOTION_EASE.dramatic,
           }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#EAF2FA] px-6 py-10 text-center text-[#122336]"
+          onWheel={(e) => e.preventDefault()}
+          onTouchMove={(e) => e.preventDefault()}
+          className="fixed inset-0 z-50 flex touch-none overscroll-none flex-col items-center justify-between overflow-hidden bg-[#EAF2FA] px-6 py-10 text-center text-[#122336]"
         >
           <Atmosphere variant="sunlight" />
 
