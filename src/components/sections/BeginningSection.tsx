@@ -267,7 +267,7 @@ export function BeginningSection() {
                   <MaskedReveal
                     styleType="horizontal"
                     scaleFrom={1.12}
-                    className="aspect-[4/3] w-full"
+                    className="aspect-[4/5] w-full"
                   >
                     <SafeImage
                       src={beginningStory.secondaryImages[1].src}

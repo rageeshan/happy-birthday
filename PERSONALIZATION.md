@@ -80,9 +80,9 @@ Place a compressed `.mp4` clip in `public/videos/moment.mp4` and add `video: "/v
 
 ---
 
-## 5. Edit Timeline Milestones (Section 5)
+## 5. Add Her 10 Portrait Photos (Chapter 04)
 
-Open **`src/data/timeline.ts`** and edit `timelineMilestones`. Each milestone has a `chapter`, `title`, `dateLabel`, `description`, `annotation`, and `image`.
+Open **`src/data/her-photos.ts`** and edit `herPhotos`. Place your 10 portrait photos inside `public/images/her/` (`her-01.webp` through `her-10.webp`, or update each `image` path to match your filenames) and customize each `title` and handwritten `note`.
 
 ---
 

@@ -167,9 +167,9 @@ export function FinalSection() {
           <div className="lg:col-span-6 lg:pt-8">
             <figure
               ref={photoFrameRef}
-              className="border border-[#3D6A96]/14 bg-[#FDFEFF] p-3 shadow-[var(--shadow-paper)] will-change-transform sm:p-4"
+              className="mx-auto max-w-md border border-[#3D6A96]/14 bg-[#FDFEFF] p-3 shadow-[var(--shadow-paper)] will-change-transform sm:p-4 lg:ml-auto"
             >
-              <div className="relative aspect-[3/2] w-full overflow-hidden">
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <div
                   ref={photoInnerRef}
                   className="h-full w-full will-change-transform"

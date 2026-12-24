@@ -115,67 +115,25 @@ const ASSETS = [
   },
   {
     out: "public/images/memories/memory-06.webp",
-    w: 1600,
-    h: 1066,
-    label: "MEMORY 06 / LANDSCAPE",
+    w: 1200,
+    h: 1500,
+    label: "MEMORY 06 / PORTRAIT",
     title: "Somewhere In Between Laughs",
     subtitle: "Replace public/images/memories/memory-06.webp",
     palette: 5,
   },
-  {
-    out: "public/images/memories/memory-07.webp",
-    w: 1200,
-    h: 1200,
-    label: "MEMORY 07 / SQUARE",
-    title: "A Small Inside Joke",
-    subtitle: "Replace public/images/memories/memory-07.webp",
-    palette: 0,
-  },
-  {
-    out: "public/images/memories/memory-08.webp",
-    w: 1600,
-    h: 1066,
-    label: "MEMORY 08 / LANDSCAPE",
-    title: "Golden Hour With You",
-    subtitle: "Replace public/images/memories/memory-08.webp",
-    palette: 1,
-  },
-  {
-    out: "public/images/memories/memory-09.webp",
-    w: 1200,
-    h: 1500,
-    label: "MEMORY 09 / PORTRAIT",
-    title: "The Quiet Walk Home",
-    subtitle: "Replace public/images/memories/memory-09.webp",
-    palette: 2,
-  },
-  {
-    out: "public/images/memories/memory-10.webp",
-    w: 1200,
-    h: 1200,
-    label: "MEMORY 10 / SQUARE",
-    title: "Little Things Worth Framing",
-    subtitle: "Replace public/images/memories/memory-10.webp",
-    palette: 3,
-  },
-  {
-    out: "public/images/memories/memory-11.webp",
-    w: 1600,
-    h: 1066,
-    label: "MEMORY 11 / LANDSCAPE",
-    title: "One of My Favorite Views",
-    subtitle: "Replace public/images/memories/memory-11.webp",
-    palette: 4,
-  },
-  {
-    out: "public/images/memories/memory-12.webp",
-    w: 1200,
-    h: 1500,
-    label: "MEMORY 12 / PORTRAIT",
-    title: "A Memory Worth Keeping",
-    subtitle: "Replace public/images/memories/memory-12.webp",
-    palette: 5,
-  },
+  ...Array.from({ length: 10 }, (_, idx) => {
+    const num = String(idx + 1).padStart(2, "0");
+    return {
+      out: `public/images/her/her-${num}.webp`,
+      w: 1200,
+      h: 1500,
+      label: `HER PORTRAIT ${num}`,
+      title: `Girlfriend Photo ${num}`,
+      subtitle: `Replace public/images/her/her-${num}.webp`,
+      palette: idx % 6,
+    };
+  }),
 ];
 
 function escapeXml(str) {
@@ -237,13 +195,16 @@ function createPlaceholderSvg(asset) {
 }
 
 async function run() {
+  let created = 0;
   for (const asset of ASSETS) {
     const absPath = path.join(ROOT, asset.out);
+    if (fs.existsSync(absPath)) continue;
     fs.mkdirSync(path.dirname(absPath), { recursive: true });
     const svgBuffer = Buffer.from(createPlaceholderSvg(asset));
     await sharp(svgBuffer).webp({ quality: 86 }).toFile(absPath);
+    created += 1;
   }
-  console.log(`Generated ${ASSETS.length} light-blue local WebP placeholder images.`);
+  console.log(`Generated ${created} missing light-blue local WebP placeholder images.`);
 }
 
 run().catch((err) => {

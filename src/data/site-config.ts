@@ -20,11 +20,11 @@ export const siteConfig: SiteConfig = {
   birthdayDate: "[Birthday Date]",
   // Optional explicit year in the footer; falls back to current year when empty
   birthdayYear: "",
-  heroImage: "/images/hero/hero.webp",
+  heroImage: "/images/hero/hero.JPG",
   heroImageFocalPoint: "50% 35%",
-  finalImage: "/images/birthday/final.webp",
+  finalImage: "/images/birthday/final.JPG",
   finalImageFocalPoint: "50% 40%",
-  birthdayImage: "/images/birthday/her-portrait.webp",
+  birthdayImage: "/images/birthday/bday.jpeg",
   birthdayImageFocalPoint: "50% 30%",
   // Set to true once you have configured relationshipStartDate above
   showRelationshipCounter: false,

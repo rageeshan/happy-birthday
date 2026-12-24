@@ -49,7 +49,7 @@ export const timelineMilestones: TimelineMilestone[] = [
     description:
       "In such a little time, you've become such a big part of my world — my favorite person to share both good news and quiet evenings with.",
     annotation: "and still counting",
-    image: "/images/memories/memory-08.webp",
+    image: "/images/memories/memory-06.webp",
     alt: "Placeholder image for nearly two months together",
     focalPoint: "50% 40%",
   },
@@ -61,7 +61,7 @@ export const timelineMilestones: TimelineMilestone[] = [
     description:
       "Today is about celebrating you — your kindness, your laugh, your heart, and the warmth you bring without even trying.",
     annotation: "today is all yours",
-    image: "/images/birthday/her-portrait.webp",
+    image: "/images/birthday/bday.jpeg",
     alt: "Placeholder portrait for her birthday",
     focalPoint: "50% 30%",
   },
@@ -73,7 +73,7 @@ export const timelineMilestones: TimelineMilestone[] = [
     description:
       "Some stories are written. Ours is still being lived — and I can't wait to add more pictures, more dates, and more pages right here.",
     annotation: "to be continued...",
-    image: "/images/birthday/final.webp",
+    image: "/images/birthday/final.JPG",
     alt: "Placeholder image for future memories together",
     focalPoint: "50% 40%",
   },

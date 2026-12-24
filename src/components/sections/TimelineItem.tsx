@@ -118,11 +118,11 @@ export function TimelineItem({ milestone, index }: TimelineItemProps) {
             isReversed ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-8"
           }`}
         >
-          <div className="overflow-hidden border border-[#3D6A96]/15 bg-[#FDFEFF] p-2 shadow-[var(--shadow-print)]">
+          <div className="mx-auto max-w-sm overflow-hidden border border-[#3D6A96]/15 bg-[#FDFEFF] p-2 shadow-[var(--shadow-print)]">
             <MaskedReveal
               styleType={isReversed ? "diagonal" : "vertical"}
               scaleFrom={1.13}
-              className="aspect-[4/3] w-full"
+              className="aspect-[4/5] w-full"
             >
               <SafeImage
                 src={milestone.image}

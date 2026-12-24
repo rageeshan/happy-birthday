@@ -11,7 +11,7 @@ import { EntranceExperience } from "@/components/sections/EntranceExperience";
 import { CinematicHero } from "@/components/sections/CinematicHero";
 import { BeginningSection } from "@/components/sections/BeginningSection";
 import { MemoryGallery } from "@/components/gallery/MemoryGallery";
-import { Timeline } from "@/components/sections/Timeline";
+import { HerGallery } from "@/components/sections/HerGallery";
 import { AppreciationCards } from "@/components/sections/AppreciationCards";
 import { OpenWhenNotes } from "@/components/sections/OpenWhenNotes";
 import { BirthdayCelebration } from "@/components/sections/BirthdayCelebration";
@@ -39,7 +39,7 @@ export default function HomePage() {
           <CinematicHero />
           <BeginningSection />
           <MemoryGallery />
-          <Timeline />
+          <HerGallery />
           <AppreciationCards />
           <OpenWhenNotes />
           <BirthdayCelebration />

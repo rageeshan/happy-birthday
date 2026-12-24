@@ -110,6 +110,15 @@ export interface TimelineMilestone {
   focalPoint?: string;
 }
 
+export interface HerPhoto {
+  id: string;
+  title: string;
+  note?: string;
+  image: string;
+  alt: string;
+  focalPoint?: string;
+}
+
 export interface AppreciationNote {
   id: string;
   number: string;

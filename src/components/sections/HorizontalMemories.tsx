@@ -10,13 +10,13 @@ import { ensureGsapRegistered, gsap } from "@/lib/gsap";
 import { formatCounter } from "@/lib/assets";
 
 interface HorizontalMemoriesProps {
+  id?: string;
   items: Memory[];
-  onSelectMemory: (globalIndex: number, triggerEl: HTMLButtonElement) => void;
 }
 
 export function HorizontalMemories({
+  id = "memories",
   items,
-  onSelectMemory,
 }: HorizontalMemoriesProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -96,14 +96,18 @@ export function HorizontalMemories({
     const el = mobileScrollRef.current;
     if (!el) return;
     const step = el.clientWidth * 0.82;
-    el.scrollBy({ left: dir * step, behavior: prefersReduced ? "auto" : "smooth" });
+    el.scrollBy({
+      left: dir * step,
+      behavior: prefersReduced ? "auto" : "smooth",
+    });
   };
 
   return (
     <section
+      id={id}
       ref={sectionRef}
-      aria-label="Featured memory filmstrip"
-      className="sky-surface relative overflow-hidden border-y border-[#3D6A96]/14 py-16 text-[#122336] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-12"
+      aria-labelledby="memories-heading"
+      className="mist-surface relative overflow-hidden border-y border-[#3D6A96]/14 py-16 text-[#122336] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-12"
     >
       {/* Oversized background watermark */}
       <div
@@ -119,9 +123,10 @@ export function HorizontalMemories({
       <div className="safe-px relative z-10 mx-auto mb-8 flex w-full max-w-[78rem] flex-wrap items-end justify-between gap-4 lg:mb-10">
         <div>
           <p className="mb-2 text-[11px] uppercase tracking-[0.28em] text-[#3D6A96]">
-            Filmstrip Reel &mdash; Highlights
+            Chapter 03 &mdash; Our Memories
           </p>
           <KineticHeading
+            id="memories-heading"
             as="h2"
             mode="words"
             lines={["Frames in motion."]}
@@ -145,7 +150,7 @@ export function HorizontalMemories({
             <button
               type="button"
               onClick={() => scrollMobileBy(-1)}
-              aria-label="Previous featured memory"
+              aria-label="Previous memory"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3D6A96]/28 bg-[#FDFEFF] text-[#122336]"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -153,7 +158,7 @@ export function HorizontalMemories({
             <button
               type="button"
               onClick={() => scrollMobileBy(1)}
-              aria-label="Next featured memory"
+              aria-label="Next memory"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3D6A96]/28 bg-[#FDFEFF] text-[#122336]"
             >
               <ChevronRight className="h-4 w-4" />
@@ -169,29 +174,23 @@ export function HorizontalMemories({
           className="flex w-max items-center gap-12 pl-[max(2rem,6vw)] pr-[18vw] will-change-transform"
         >
           {items.map((memory, idx) => {
-            const isWide = memory.orientation === "landscape";
             const isActive = activeSlide === idx;
             const verticalOffset =
-              idx % 3 === 0 ? "translate-y-0" : idx % 3 === 1 ? "-translate-y-5" : "translate-y-5";
+              idx % 3 === 0
+                ? "translate-y-0"
+                : idx % 3 === 1
+                  ? "-translate-y-5"
+                  : "translate-y-5";
 
             return (
               <article
                 key={memory.id}
-                className={`shrink-0 transition-opacity duration-500 ${verticalOffset} ${
-                  isWide ? "w-[44vw] max-w-[640px]" : "w-[30vw] max-w-[440px]"
-                } ${isActive ? "opacity-100" : "opacity-85"}`}
+                className={`w-[30vw] max-w-[440px] shrink-0 transition-opacity duration-500 ${verticalOffset} ${
+                  isActive ? "opacity-100" : "opacity-85"
+                }`}
               >
-                <button
-                  type="button"
-                  data-cursor="VIEW"
-                  onClick={(e) => onSelectMemory(idx, e.currentTarget)}
-                  className="group relative block w-full border border-[#3D6A96]/18 bg-[#FDFEFF] p-3.5 text-left shadow-[var(--shadow-paper)] transition-transform duration-500 hover:-translate-y-1.5"
-                >
-                  <div
-                    className={`relative w-full overflow-hidden bg-[#EAF2FA] ${
-                      isWide ? "aspect-[16/10]" : "aspect-[4/5]"
-                    }`}
-                  >
+                <figure className="border border-[#3D6A96]/18 bg-[#FDFEFF] p-3.5 text-left shadow-[var(--shadow-paper)]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EAF2FA]">
                     <div className="filmstrip-photo h-full w-full will-change-transform">
                       <SafeImage
                         src={memory.image}
@@ -202,29 +201,19 @@ export function HorizontalMemories({
                         className="object-cover"
                       />
                     </div>
-                    <span className="absolute top-3 left-3 rounded-full bg-[#FDFEFF]/88 px-2.5 py-0.5 text-[10px] tracking-[0.22em] text-[#122336]">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
                   </div>
 
-                  <div className="mt-4 flex items-baseline justify-between gap-3 px-1">
-                    <div>
-                      <h3 className="font-display text-2xl text-[#122336]">
-                        {memory.title}
-                      </h3>
-                      {memory.note && (
-                        <p className="mt-1 font-hand text-lg text-[#3D6A96]">
-                          {memory.note}
-                        </p>
-                      )}
-                    </div>
-                    {memory.date && (
-                      <span className="shrink-0 text-[11px] tracking-[0.12em] text-[#597087]">
-                        {memory.date}
-                      </span>
+                  <figcaption className="mt-4 px-1">
+                    <h3 className="font-display text-2xl text-[#122336]">
+                      {memory.title}
+                    </h3>
+                    {memory.note && (
+                      <p className="mt-1 font-hand text-lg text-[#3D6A96]">
+                        {memory.note}
+                      </p>
                     )}
-                  </div>
-                </button>
+                  </figcaption>
+                </figure>
               </article>
             );
           })}
@@ -245,16 +234,12 @@ export function HorizontalMemories({
         }}
         className="safe-px relative z-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 lg:hidden"
       >
-        {items.map((memory, idx) => (
+        {items.map((memory) => (
           <article
             key={memory.id}
             className="w-[80vw] max-w-[340px] shrink-0 snap-center"
           >
-            <button
-              type="button"
-              onClick={(e) => onSelectMemory(idx, e.currentTarget)}
-              className="block w-full border border-[#3D6A96]/18 bg-[#FDFEFF] p-3 text-left shadow-[var(--shadow-print)]"
-            >
+            <figure className="border border-[#3D6A96]/18 bg-[#FDFEFF] p-3 text-left shadow-[var(--shadow-print)]">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EAF2FA]">
                 <SafeImage
                   src={memory.image}
@@ -264,11 +249,8 @@ export function HorizontalMemories({
                   focalPoint={memory.focalPoint || "50% 40%"}
                   className="object-cover"
                 />
-                <span className="absolute top-3 left-3 rounded-full bg-[#FDFEFF]/88 px-2.5 py-0.5 text-[10px] tracking-[0.22em] text-[#122336]">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
               </div>
-              <div className="mt-3 px-1">
+              <figcaption className="mt-3 px-1">
                 <h3 className="font-display text-xl text-[#122336]">
                   {memory.title}
                 </h3>
@@ -277,8 +259,8 @@ export function HorizontalMemories({
                     {memory.note}
                   </p>
                 )}
-              </div>
-            </button>
+              </figcaption>
+            </figure>
           </article>
         ))}
       </div>
