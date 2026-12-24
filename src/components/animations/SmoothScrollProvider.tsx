@@ -8,11 +8,8 @@ import React, {
   useRef,
 } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ensureGsapRegistered, gsap, ScrollTrigger } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollTo: (target: string | number | HTMLElement, offset?: number) => void;
@@ -39,6 +36,8 @@ export function SmoothScrollProvider({
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
+    ensureGsapRegistered();
+
     if (prefersReduced) {
       lenisRef.current?.destroy();
       lenisRef.current = null;
@@ -47,10 +46,10 @@ export function SmoothScrollProvider({
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
+      touchMultiplier: 1.15,
     });
 
     lenisRef.current = lenis;
@@ -67,13 +66,31 @@ export function SmoothScrollProvider({
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger once fonts and initial layout stabilize
+    // Pause animation loop when tab is hidden to save battery
+    const handleVisibility = () => {
+      if (document.hidden) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    // Refresh ScrollTrigger once fonts and layout stabilize
+    let cancelled = false;
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      });
+    }
     const timer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 350);
+      if (!cancelled) ScrollTrigger.refresh();
+    }, 450);
 
     return () => {
+      cancelled = true;
       window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", handleVisibility);
       lenis.off("scroll", handleScroll);
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -84,7 +101,7 @@ export function SmoothScrollProvider({
   const scrollTo = useCallback(
     (target: string | number | HTMLElement, offset = 0) => {
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(target, { offset, duration: 1.15 });
+        lenisRef.current.scrollTo(target, { offset, duration: 1.2 });
         return;
       }
 

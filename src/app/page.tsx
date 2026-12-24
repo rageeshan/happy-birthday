@@ -1,13 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { siteConfig } from "@/data/site-config";
 import { SmoothScrollProvider } from "@/components/animations/SmoothScrollProvider";
+import { ScrollProgress } from "@/components/animations/ScrollProgress";
+import { AnimatedCursor } from "@/components/ui/AnimatedCursor";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import {
-  EntranceExperience,
-  resetEntranceSession,
-} from "@/components/sections/EntranceExperience";
+import { EntranceExperience } from "@/components/sections/EntranceExperience";
 import { CinematicHero } from "@/components/sections/CinematicHero";
 import { BeginningSection } from "@/components/sections/BeginningSection";
 import { MemoryGallery } from "@/components/gallery/MemoryGallery";
@@ -19,9 +19,18 @@ import { LoveLetter } from "@/components/sections/LoveLetter";
 import { FinalSection } from "@/components/sections/FinalSection";
 
 export default function HomePage() {
+  const [entranceVisible, setEntranceVisible] = useState(
+    siteConfig.enableEntrance
+  );
+
   return (
     <SmoothScrollProvider>
-      <EntranceExperience />
+      <ScrollProgress />
+      <AnimatedCursor />
+      <EntranceExperience
+        visible={entranceVisible}
+        onDismiss={() => setEntranceVisible(false)}
+      />
 
       <div className="relative flex min-h-dvh flex-col">
         <SiteHeader />
@@ -41,7 +50,7 @@ export default function HomePage() {
         <SiteFooter
           onReplayEntrance={() => {
             window.scrollTo({ top: 0, behavior: "auto" });
-            resetEntranceSession();
+            setEntranceVisible(true);
           }}
         />
       </div>

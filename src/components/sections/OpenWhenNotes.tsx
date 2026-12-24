@@ -1,13 +1,42 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { openWhenNotes } from "@/data/open-when";
 import { AnimatedSection } from "@/components/animations/AnimatedSection";
-import { SplitTextReveal } from "@/components/animations/SplitTextReveal";
+import { KineticHeading } from "@/components/animations/KineticHeading";
 import { Envelope } from "@/components/interactions/Envelope";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { ensureGsapRegistered, gsap } from "@/lib/gsap";
 
 export function OpenWhenNotes() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const stack = stackRef.current;
+    if (!stack || prefersReduced) return;
+
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      const items = stack.querySelectorAll<HTMLElement>(".open-when-item");
+      gsap.from(items, {
+        opacity: 0,
+        y: 32,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: "cinematic",
+        scrollTrigger: {
+          trigger: stack,
+          start: "top 82%",
+          once: true,
+        },
+      });
+    }, stackRef);
+
+    return () => ctx.revert();
+  }, [prefersReduced]);
 
   return (
     <section
@@ -23,12 +52,13 @@ export function OpenWhenNotes() {
             </p>
           </AnimatedSection>
 
-          <SplitTextReveal
+          <KineticHeading
             as="h2"
+            mode="chars"
             lines={["Open when you", "need a smile."]}
             italicLineIndices={[1]}
+            italicClassName="italic text-[#3D6A96]"
             className="font-display text-[clamp(2.2rem,4.5vw,3.7rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#122336]"
-            lineClassName="last:text-[#3D6A96]"
           />
 
           <AnimatedSection delay={0.15}>
@@ -42,16 +72,17 @@ export function OpenWhenNotes() {
           </AnimatedSection>
         </div>
 
-        <div className="mt-14 space-y-4">
+        <div ref={stackRef} className="mt-14 space-y-4">
           {openWhenNotes.map((note) => (
-            <Envelope
-              key={note.id}
-              note={note}
-              isOpen={openId === note.id}
-              onToggle={() =>
-                setOpenId((prev) => (prev === note.id ? null : note.id))
-              }
-            />
+            <div key={note.id} className="open-when-item">
+              <Envelope
+                note={note}
+                isOpen={openId === note.id}
+                onToggle={() =>
+                  setOpenId((prev) => (prev === note.id ? null : note.id))
+                }
+              />
+            </div>
           ))}
         </div>
       </div>

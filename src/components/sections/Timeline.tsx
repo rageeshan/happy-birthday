@@ -1,16 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { timelineMilestones } from "@/data/timeline";
 import { AnimatedSection } from "@/components/animations/AnimatedSection";
-import { SplitTextReveal } from "@/components/animations/SplitTextReveal";
+import { KineticHeading } from "@/components/animations/KineticHeading";
 import { TimelineItem } from "@/components/sections/TimelineItem";
 import { RelationshipCounter } from "@/components/interactions/RelationshipCounter";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
+import { ensureGsapRegistered, gsap } from "@/lib/gsap";
 
 export function Timeline() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,6 +20,8 @@ export function Timeline() {
     const line = lineRef.current;
     if (!container || !line) return;
 
+    ensureGsapRegistered();
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         line,
@@ -34,7 +33,7 @@ export function Timeline() {
             trigger: container,
             start: "top 75%",
             end: "bottom 75%",
-            scrub: true,
+            scrub: 0.4,
           },
         }
       );
@@ -57,12 +56,13 @@ export function Timeline() {
             </p>
           </AnimatedSection>
 
-          <SplitTextReveal
+          <KineticHeading
             as="h2"
+            mode="chars"
             lines={["From the first chapter", "to today."]}
             italicLineIndices={[1]}
+            italicClassName="italic text-[#3D6A96]"
             className="font-display text-[clamp(2.2rem,4.5vw,3.7rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#122336]"
-            lineClassName="last:text-[#3D6A96]"
           />
 
           <AnimatedSection delay={0.15}>

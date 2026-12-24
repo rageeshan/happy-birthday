@@ -146,8 +146,36 @@
   }
 }
 
+@keyframes orb-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes orb-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-4%, -3%, 0) scale(0.98);
+  }
+}
+
 .animate-gentle-float {
   animation: gentle-float 3.4s var(--ease-editorial) infinite;
+}
+
+.animate-orb-slow {
+  animation: orb-slow 16s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: orb-reverse 20s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -155,7 +183,9 @@
     scroll-behavior: auto !important;
   }
 
-  .animate-gentle-float {
+  .animate-gentle-float,
+  .animate-orb-slow,
+  .animate-orb-reverse {
     animation: none !important;
   }
 }

@@ -18,6 +18,7 @@ export function Envelope({ note, isOpen, onToggle }: EnvelopeProps) {
   return (
     <motion.div
       layout={!prefersReduced}
+      whileHover={prefersReduced || isOpen ? undefined : { y: -2 }}
       transition={MOTION_SPRING.gentle}
       className="relative"
     >
@@ -28,28 +29,43 @@ export function Envelope({ note, isOpen, onToggle }: EnvelopeProps) {
             : "border-[#3D6A96]/20 bg-[#F7FAFD]/92 text-[#122336] shadow-[var(--shadow-envelope)] hover:border-[#3D6A96]/42"
         }`}
       >
-        {/* Subtle envelope flap crease when sealed */}
-        {!isOpen && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-14 opacity-55"
-            style={{
-              background:
-                "linear-gradient(175deg, rgba(199,220,240,0.45) 0%, transparent 72%)",
-              clipPath: "polygon(0 0, 100% 0, 50% 100%)",
-            }}
-          />
-        )}
+        {/* Envelope flap with 3D fold angle */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  rotateX: isOpen ? 180 : 0,
+                  opacity: isOpen ? 0.12 : 0.65,
+                }
+          }
+          transition={{ duration: 0.48, ease: MOTION_EASE.editorial }}
+          style={{
+            transformOrigin: "top center",
+            background:
+              "linear-gradient(175deg, rgba(199,220,240,0.5) 0%, transparent 74%)",
+            clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+          }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-14"
+        />
 
         <button
           type="button"
+          data-cursor={isOpen ? "SEAL" : "OPEN"}
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={`open-when-${note.id}`}
           className="relative z-10 flex w-full items-center justify-between gap-4 p-6 text-left sm:p-7"
         >
           <div className="flex items-center gap-4">
-            <span
+            <motion.span
+              animate={
+                prefersReduced
+                  ? undefined
+                  : { scale: isOpen ? 1.05 : 1 }
+              }
+              transition={MOTION_SPRING.tactile}
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xs tracking-[0.18em] transition-colors ${
                 isOpen
                   ? "border-[#3D6A96] bg-[#3D6A96] text-[#FDFEFF]"
@@ -57,7 +73,7 @@ export function Envelope({ note, isOpen, onToggle }: EnvelopeProps) {
               }`}
             >
               {note.sealLabel}
-            </span>
+            </motion.span>
 
             <div>
               <p className="text-[10px] uppercase tracking-[0.24em] text-[#3D6A96]">
@@ -87,7 +103,7 @@ export function Envelope({ note, isOpen, onToggle }: EnvelopeProps) {
               initial={
                 prefersReduced
                   ? { opacity: 1 }
-                  : { opacity: 0, height: 0, y: -6 }
+                  : { opacity: 0, height: 0, y: -8 }
               }
               animate={{ opacity: 1, height: "auto", y: 0 }}
               exit={
@@ -95,7 +111,7 @@ export function Envelope({ note, isOpen, onToggle }: EnvelopeProps) {
                   ? { opacity: 0 }
                   : { opacity: 0, height: 0, y: -4 }
               }
-              transition={{ duration: 0.42, ease: MOTION_EASE.editorial }}
+              transition={{ duration: 0.45, ease: MOTION_EASE.editorial }}
               className="overflow-hidden"
             >
               <div className="border-t border-[#3D6A96]/14 px-6 pt-5 pb-7 sm:px-7">
