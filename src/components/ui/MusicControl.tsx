@@ -69,12 +69,12 @@ export function MusicControl() {
   };
 
   return (
-    <div className="flex items-center gap-1.5 rounded-full border border-[#E9D5B5]/20 bg-[#160F13]/75 px-2.5 py-1 text-xs text-[#E9D5B5] backdrop-blur-md">
+    <div className="flex items-center gap-1.5 rounded-full border border-[#3D6A96]/25 bg-[#F7FAFD]/85 px-2.5 py-1 text-xs text-[#122336] backdrop-blur-md">
       <button
         type="button"
         onClick={togglePlay}
         aria-label={isPlaying ? "Pause background song" : "Play background song"}
-        className="flex items-center gap-1.5 rounded-full px-1.5 py-0.5 transition-colors hover:text-[#FFF7F0]"
+        className="flex items-center gap-1.5 rounded-full px-1.5 py-0.5 transition-colors hover:text-[#3D6A96]"
       >
         {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         <span className="hidden max-w-[110px] truncate sm:inline">
@@ -86,7 +86,7 @@ export function MusicControl() {
           type="button"
           onClick={toggleMute}
           aria-label={isMuted ? "Unmute song" : "Mute song"}
-          className="rounded-full p-0.5 text-[#B8A5AA] transition-colors hover:text-[#FFF7F0]"
+          className="rounded-full p-0.5 text-[#597087] transition-colors hover:text-[#122336]"
         >
           {isMuted ? (
             <VolumeX className="h-3.5 w-3.5" />

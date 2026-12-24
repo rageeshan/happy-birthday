@@ -65,13 +65,15 @@ export function MemoryCard({
         type="button"
         onClick={(e) => onSelect(index, e.currentTarget)}
         aria-label={`Open memory ${frameNumber}: ${memory.title}`}
-        className={`group block w-full text-left transition-transform duration-500 focus-visible:outline-2 focus-visible:outline-[#E9D5B5] ${tiltClass} ${
+        className={`group block w-full text-left transition-transform duration-500 focus-visible:outline-2 focus-visible:outline-[#3D6A96] ${tiltClass} ${
           isPolaroid
-            ? "bg-[#FFF7F0] p-3 pb-5 text-[#260D17] shadow-[var(--shadow-print)] sm:p-4 sm:pb-6"
-            : "border border-[#E9D5B5]/14 bg-[#1B0D14]/70 p-2.5 text-[#FFF7F0] shadow-[var(--shadow-print)] sm:p-3"
+            ? "border border-[#3D6A96]/14 bg-[#FDFEFF] p-3 pb-5 text-[#122336] shadow-[var(--shadow-print)] sm:p-4 sm:pb-6"
+            : "border border-[#3D6A96]/18 bg-[#F7FAFD]/95 p-2.5 text-[#122336] shadow-[var(--shadow-print)] sm:p-3"
         }`}
       >
-        <div className={`relative w-full overflow-hidden bg-[#160F13] ${aspectClass}`}>
+        <div
+          className={`relative w-full overflow-hidden bg-[#DCE9F7] ${aspectClass}`}
+        >
           {memory.video ? (
             <>
               <video
@@ -83,7 +85,7 @@ export function MemoryCard({
                 autoPlay={!prefersReduced}
                 className="h-full w-full object-cover transition-transform duration-700 lg:group-hover:scale-[1.03]"
               />
-              <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#160F13]/75 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#E9D5B5] backdrop-blur-sm">
+              <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#FDFEFF]/85 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#122336] backdrop-blur-sm">
                 <Play className="h-2.5 w-2.5 fill-current" />
                 Clip
               </span>
@@ -99,50 +101,25 @@ export function MemoryCard({
             />
           )}
 
-          {!isPolaroid && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160F13]/55 via-transparent to-transparent opacity-80 transition-opacity duration-500 lg:group-hover:opacity-60"
-            />
-          )}
-
-          <span
-            className={`absolute bottom-3 left-3 text-[10px] tracking-[0.24em] uppercase ${
-              isPolaroid
-                ? "rounded-full bg-[#160F13]/70 px-2.5 py-0.5 text-[#FFF7F0]"
-                : "text-[#E9D5B5]/85"
-            }`}
-          >
+          <span className="absolute bottom-3 left-3 rounded-full bg-[#FDFEFF]/85 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.22em] text-[#122336] backdrop-blur-sm">
             {frameNumber}
           </span>
         </div>
 
         <div className="mt-3.5 px-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3
-              className={`font-display text-xl leading-snug sm:text-2xl ${
-                isPolaroid ? "text-[#260D17]" : "text-[#FFF7F0]"
-              }`}
-            >
+            <h3 className="font-display text-xl leading-snug text-[#122336] sm:text-2xl">
               {memory.title}
             </h3>
             {(memory.date || memory.location) && (
-              <span
-                className={`text-[11px] tracking-[0.12em] ${
-                  isPolaroid ? "text-[#6D4E57]" : "text-[#B8A5AA]"
-                }`}
-              >
+              <span className="text-[11px] tracking-[0.12em] text-[#597087]">
                 {[memory.date, memory.location].filter(Boolean).join(" · ")}
               </span>
             )}
           </div>
 
           {memory.note && (
-            <p
-              className={`mt-1.5 font-hand text-lg leading-snug ${
-                isPolaroid ? "text-[#7A3047]" : "text-[#D89BA8]"
-              }`}
-            >
+            <p className="mt-1.5 font-hand text-lg leading-snug text-[#3D6A96]">
               {memory.note}
             </p>
           )}

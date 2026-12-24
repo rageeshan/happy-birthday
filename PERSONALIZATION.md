@@ -116,13 +116,13 @@ Open **`src/data/letter.ts`**:
 ## 10. Change the Color Palette
 
 Open **`src/styles/tokens.css`** and adjust the CSS variables at the top:
-- `--color-burgundy`: `#260d17`
-- `--color-rose`: `#7a3047`
-- `--color-dusty-pink`: `#d89ba8`
-- `--color-blush`: `#f2ccd2`
-- `--color-ivory`: `#fff7f0`
-- `--color-champagne`: `#e9d5b5`
-- `--color-near-black`: `#160f13`
+- `--color-porcelain`: `#f7fafd`
+- `--color-mist`: `#eaf2fa`
+- `--color-sky-soft`: `#dce9f7`
+- `--color-blue-accent`: `#3d6a96`
+- `--color-blue-soft`: `#7ba3cc`
+- `--color-navy`: `#122336`
+- `--color-champagne`: `#d8c3a5`
 
 ---
 

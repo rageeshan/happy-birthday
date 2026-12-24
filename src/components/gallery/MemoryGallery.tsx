@@ -88,14 +88,14 @@ export function MemoryGallery() {
       ref={sectionRef}
       id="memories"
       aria-labelledby="memories-heading"
-      className="wine-surface relative overflow-hidden py-[var(--section-py)] text-[#FFF7F0]"
+      className="mist-surface relative overflow-hidden py-[var(--section-py)] text-[#122336]"
     >
       <div className="safe-px mx-auto max-w-[76rem]">
         {/* Section Header */}
-        <div className="mb-14 flex flex-col justify-between gap-6 border-b border-[#E9D5B5]/14 pb-8 md:flex-row md:items-end">
+        <div className="mb-14 flex flex-col justify-between gap-6 border-b border-[#3D6A96]/16 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <AnimatedSection variant="fade">
-              <p className="mb-4 text-[11px] uppercase tracking-[0.28em] text-[#E9D5B5]">
+              <p className="mb-4 text-[11px] uppercase tracking-[0.28em] text-[#3D6A96]">
                 Chapter 03 &mdash; Memory Album
               </p>
             </AnimatedSection>
@@ -104,17 +104,17 @@ export function MemoryGallery() {
               as="h2"
               lines={["The little moments", "I keep coming back to."]}
               italicLineIndices={[1]}
-              className="font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#FFF7F0]"
-              lineClassName="last:text-[#E9D5B5]"
+              className="font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#122336]"
+              lineClassName="last:text-[#3D6A96]"
             />
           </div>
 
           <AnimatedSection delay={0.15} className="max-w-xs md:text-right">
-            <p id="memories-heading" className="text-sm leading-relaxed text-[#B8A5AA]">
+            <p id="memories-heading" className="text-sm leading-relaxed text-[#354C63]">
               Tap any photograph to open the memory, read the note behind it, and
               step through the frames.
             </p>
-            <p className="mt-2 font-hand text-xl text-[#D89BA8]">
+            <p className="mt-2 font-hand text-xl text-[#3D6A96]">
               {String(memories.length).padStart(2, "0")} kept frames
             </p>
           </AnimatedSection>

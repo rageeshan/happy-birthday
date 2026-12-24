@@ -21,7 +21,7 @@ interface Particle {
   vRot: number;
 }
 
-const PARTICLE_COLORS = ["#E9D5B5", "#D89BA8", "#FFF7F0", "#F2CCD2"];
+const PARTICLE_COLORS = ["#7BA3CC", "#3D6A96", "#D8C3A5", "#A8CBEB"];
 
 export function BirthdayCelebration() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -55,7 +55,7 @@ export function BirthdayCelebration() {
       decay: 0.0032 + Math.random() * 0.0025,
       color:
         PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)] ||
-        "#E9D5B5",
+        "#7BA3CC",
       rotation: Math.random() * Math.PI * 2,
       vRot: (Math.random() - 0.5) * 0.06,
     }));
@@ -137,15 +137,15 @@ export function BirthdayCelebration() {
       ref={sectionRef}
       id="birthday"
       aria-labelledby="birthday-heading"
-      className="relative overflow-hidden bg-[#160F13] py-[var(--section-py)] text-[#FFF7F0]"
+      className="paper-surface relative overflow-hidden py-[var(--section-py)] text-[#122336]"
     >
-      {/* Warm golden cinematic ambient glow */}
+      {/* Warm sunlight & soft sky ambient glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 45%, rgba(233, 213, 181, 0.14) 0%, rgba(122, 48, 71, 0.22) 38%, rgba(22, 15, 19, 1) 78%)",
+            "radial-gradient(circle at 46% 45%, rgba(216, 195, 165, 0.24) 0%, rgba(199, 220, 240, 0.42) 38%, rgba(247, 250, 253, 0.95) 78%)",
         }}
       />
 
@@ -163,34 +163,32 @@ export function BirthdayCelebration() {
             variant="mask"
             className="mx-auto w-full max-w-md lg:col-span-5 lg:col-start-2"
           >
-            <div className="relative bg-gradient-to-b from-[#E9D5B5]/25 via-[#D89BA8]/15 to-transparent p-[1px] shadow-[var(--shadow-paper)]">
-              <div className="bg-[#1B0D14] p-3 sm:p-4">
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
-                  <SafeImage
-                    src={siteConfig.birthdayImage}
-                    alt={
-                      hasCustomName
-                        ? `Birthday portrait of ${siteConfig.girlfriendName}`
-                        : "Favorite birthday portrait of her"
-                    }
-                    fill
-                    sizes="(max-width: 1024px) 88vw, 36vw"
-                    focalPoint={siteConfig.birthdayImageFocalPoint}
-                    className="object-cover"
-                  />
-                </div>
-                <div className="mt-3.5 flex items-center justify-between px-1">
-                  <span className="font-hand text-xl text-[#E9D5B5]">
-                    {hasCustomName
-                      ? `happy birthday, ${siteConfig.girlfriendName}`
-                      : "happy birthday, beautiful"}
+            <div className="border border-[#3D6A96]/18 bg-[#FDFEFF] p-3 shadow-[var(--shadow-paper)] sm:p-4">
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
+                <SafeImage
+                  src={siteConfig.birthdayImage}
+                  alt={
+                    hasCustomName
+                      ? `Birthday portrait of ${siteConfig.girlfriendName}`
+                      : "Favorite birthday portrait of her"
+                  }
+                  fill
+                  sizes="(max-width: 1024px) 88vw, 36vw"
+                  focalPoint={siteConfig.birthdayImageFocalPoint}
+                  className="object-cover"
+                />
+              </div>
+              <div className="mt-3.5 flex items-center justify-between px-1">
+                <span className="font-hand text-xl text-[#3D6A96]">
+                  {hasCustomName
+                    ? `happy birthday, ${siteConfig.girlfriendName}`
+                    : "happy birthday, beautiful"}
+                </span>
+                {hasCustomDate && (
+                  <span className="text-[11px] uppercase tracking-[0.18em] text-[#597087]">
+                    {siteConfig.birthdayDate}
                   </span>
-                  {hasCustomDate && (
-                    <span className="text-[11px] uppercase tracking-[0.18em] text-[#B8A5AA]">
-                      {siteConfig.birthdayDate}
-                    </span>
-                  )}
-                </div>
+                )}
               </div>
             </div>
           </AnimatedSection>
@@ -198,7 +196,7 @@ export function BirthdayCelebration() {
           {/* Editorial Celebration Copy */}
           <div className="text-center lg:col-span-5 lg:col-start-8 lg:text-left">
             <AnimatedSection variant="fade">
-              <p className="mb-4 text-[11px] uppercase tracking-[0.28em] text-[#E9D5B5]">
+              <p className="mb-4 text-[11px] uppercase tracking-[0.28em] text-[#3D6A96]">
                 Chapter 07 &mdash; Her Birthday
               </p>
             </AnimatedSection>
@@ -207,19 +205,19 @@ export function BirthdayCelebration() {
               as="h2"
               lines={["Today is all", "about you."]}
               italicLineIndices={[1]}
-              className="font-display text-[clamp(2.4rem,5vw,4.2rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#FFF7F0]"
-              lineClassName="last:text-[#E9D5B5]"
+              className="font-display text-[clamp(2.4rem,5vw,4.2rem)] font-normal leading-[1.06] tracking-[-0.015em] text-[#122336]"
+              lineClassName="last:text-[#3D6A96]"
             />
 
             <AnimatedSection delay={0.18}>
               <p
                 id="birthday-heading"
-                className="mt-6 text-base leading-[1.8] text-[#FFF7F0]/86 sm:text-lg"
+                className="mt-6 text-base leading-[1.8] text-[#354C63] sm:text-lg"
               >
                 Happy birthday to the girl who has made these past weeks feel a
                 little more special.
               </p>
-              <p className="mt-4 text-sm leading-[1.8] text-[#B8A5AA] sm:text-base">
+              <p className="mt-4 text-sm leading-[1.8] text-[#597087] sm:text-base">
                 I hope today gives you back even a fraction of the warmth,
                 kindness, and happiness you bring into my life without even
                 trying.
@@ -231,7 +229,7 @@ export function BirthdayCelebration() {
                 <button
                   type="button"
                   onClick={launchParticles}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[#E9D5B5]/35 bg-[#260D17]/75 px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#E9D5B5] transition-colors hover:border-[#E9D5B5] hover:text-[#FFF7F0]"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#3D6A96]/35 bg-[#EAF2FA] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#122336] transition-colors hover:border-[#3D6A96] hover:bg-[#3D6A96] hover:text-[#FDFEFF]"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{hasCelebrated ? "A little more sparkle" : "Celebrate"}</span>

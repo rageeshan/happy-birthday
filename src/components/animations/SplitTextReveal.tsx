@@ -34,7 +34,7 @@ export function SplitTextReveal({
           <span
             key={i}
             className={`block ${lineClassName} ${
-              italicLineIndices.includes(i) ? "italic text-[#E9D5B5]" : ""
+              italicLineIndices.includes(i) ? "italic text-[#3D6A96]" : ""
             }`}
           >
             {line}

@@ -97,20 +97,28 @@ export function EntranceExperience({ onCompleted }: EntranceExperienceProps) {
               ease: MOTION_EASE.editorial,
             },
           }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#160F13] px-6 py-10 text-center text-[#FFF7F0]"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#EAF2FA] px-6 py-10 text-center text-[#122336]"
         >
-          {/* Ambient soft wine glow */}
+          {/* Ambient soft sky-blue & champagne morning glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-85"
+            className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 50% 42%, rgba(122, 48, 71, 0.34) 0%, rgba(38, 13, 23, 0.45) 42%, rgba(22, 15, 19, 1) 80%)",
+                "radial-gradient(circle at 50% 38%, rgba(253, 254, 255, 0.92) 0%, rgba(220, 233, 247, 0.85) 45%, rgba(199, 220, 240, 0.92) 100%)",
             }}
           />
           <div
             aria-hidden="true"
-            className="film-grain pointer-events-none absolute inset-0 opacity-[0.04]"
+            className="pointer-events-none absolute inset-0 opacity-60"
+            style={{
+              background:
+                "radial-gradient(circle at 75% 22%, rgba(216, 195, 165, 0.25) 0%, transparent 45%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="film-grain pointer-events-none absolute inset-0 opacity-[0.03]"
           />
 
           {/* Top subtle brand marker */}
@@ -118,7 +126,7 @@ export function EntranceExperience({ onCompleted }: EntranceExperienceProps) {
             initial={prefersReduced ? false : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: MOTION_EASE.out }}
-            className="relative z-10 text-[11px] uppercase tracking-[0.32em] text-[#E9D5B5]/70"
+            className="relative z-10 text-[11px] uppercase tracking-[0.32em] text-[#3D6A96]"
           >
             {siteConfig.websiteName}
           </motion.div>
@@ -137,7 +145,7 @@ export function EntranceExperience({ onCompleted }: EntranceExperienceProps) {
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25, ease: MOTION_EASE.out }}
-              className="font-hand text-2xl text-[#D89BA8] sm:text-3xl"
+              className="font-hand text-2xl text-[#3D6A96] sm:text-3xl"
             >
               Hey, birthday girl...
             </motion.p>
@@ -150,10 +158,10 @@ export function EntranceExperience({ onCompleted }: EntranceExperienceProps) {
                 delay: 0.65,
                 ease: MOTION_EASE.editorial,
               }}
-              className="mt-5 font-display text-[clamp(2.25rem,5.8vw,4.35rem)] font-light leading-[1.08] tracking-[-0.015em] text-[#FFF7F0]"
+              className="mt-5 font-display text-[clamp(2.25rem,5.8vw,4.35rem)] font-light leading-[1.08] tracking-[-0.015em] text-[#122336]"
             >
               Almost Two Months,{" "}
-              <span className="block italic text-[#E9D5B5]">
+              <span className="block italic text-[#3D6A96]">
                 A Lifetime of Little Moments
               </span>
             </motion.h1>
@@ -162,7 +170,7 @@ export function EntranceExperience({ onCompleted }: EntranceExperienceProps) {
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1.05, ease: MOTION_EASE.out }}
-              className="mt-5 max-w-md text-sm leading-relaxed text-[#B8A5AA] sm:text-base"
+              className="mt-5 max-w-md text-sm leading-relaxed text-[#354C63] sm:text-base"
             >
               {siteConfig.subtitle}
             </motion.p>
@@ -176,9 +184,9 @@ export function EntranceExperience({ onCompleted }: EntranceExperienceProps) {
               <button
                 type="button"
                 onClick={handleEnter}
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#E9D5B5]/40 bg-[#260D17]/80 px-7 py-3.5 text-xs uppercase tracking-[0.22em] text-[#FFF7F0] shadow-[0_12px_32px_-10px_rgba(0,0,0,0.7)] transition-all duration-300 hover:border-[#E9D5B5] hover:bg-[#7A3047]/60"
+                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#3D6A96]/35 bg-[#FDFEFF]/90 px-7 py-3.5 text-xs uppercase tracking-[0.22em] text-[#122336] shadow-[var(--shadow-envelope)] transition-all duration-300 hover:border-[#3D6A96] hover:bg-[#3D6A96] hover:text-[#FDFEFF]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D89BA8] transition-transform duration-300 group-hover:scale-150" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#3D6A96] transition-all duration-300 group-hover:scale-150 group-hover:bg-[#FDFEFF]" />
                 <span>A little surprise for you</span>
               </button>
             </motion.div>
@@ -189,10 +197,10 @@ export function EntranceExperience({ onCompleted }: EntranceExperienceProps) {
             initial={prefersReduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.5, ease: MOTION_EASE.out }}
-            className="relative z-10 flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#B8A5AA]/75"
+            className="relative z-10 flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#597087]"
           >
             <span>Made with love</span>
-            <Heart className="h-3 w-3 fill-[#D89BA8] text-[#D89BA8]" />
+            <Heart className="h-3 w-3 fill-[#3D6A96] text-[#3D6A96]" />
           </motion.div>
         </motion.div>
       )}

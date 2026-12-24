@@ -13,12 +13,12 @@ export function OpenWhenNotes() {
     <section
       id="open-when"
       aria-labelledby="open-when-heading"
-      className="wine-surface relative overflow-hidden py-[var(--section-py)] text-[#FFF7F0]"
+      className="sky-surface relative overflow-hidden py-[var(--section-py)] text-[#122336]"
     >
       <div className="safe-px mx-auto max-w-[60rem]">
         <div className="mx-auto max-w-2xl text-center">
           <AnimatedSection variant="fade">
-            <p className="mb-4 text-[11px] uppercase tracking-[0.28em] text-[#E9D5B5]">
+            <p className="mb-4 text-[11px] uppercase tracking-[0.28em] text-[#3D6A96]">
               Chapter 06 &mdash; Keepsake Envelopes
             </p>
           </AnimatedSection>
@@ -27,14 +27,14 @@ export function OpenWhenNotes() {
             as="h2"
             lines={["Open when you", "need a smile."]}
             italicLineIndices={[1]}
-            className="font-display text-[clamp(2.2rem,4.5vw,3.7rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#FFF7F0]"
-            lineClassName="last:text-[#E9D5B5]"
+            className="font-display text-[clamp(2.2rem,4.5vw,3.7rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#122336]"
+            lineClassName="last:text-[#3D6A96]"
           />
 
           <AnimatedSection delay={0.15}>
             <p
               id="open-when-heading"
-              className="mt-5 text-sm leading-relaxed text-[#B8A5AA] sm:text-base"
+              className="mt-5 text-sm leading-relaxed text-[#354C63] sm:text-base"
             >
               Little notes saved here for later &mdash; long after today,
               whenever you want to open one.

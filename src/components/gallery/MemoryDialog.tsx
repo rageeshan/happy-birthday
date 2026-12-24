@@ -92,7 +92,7 @@ export function MemoryDialog({
           onClick={onClose}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#120A0E]/92 p-4 backdrop-blur-lg sm:p-6 lg:p-10"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#122336]/75 p-4 backdrop-blur-lg sm:p-6 lg:p-10"
         >
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, scale: 0.97, y: 12 }}
@@ -100,11 +100,11 @@ export function MemoryDialog({
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 8 }}
             transition={{ duration: 0.35, ease: MOTION_EASE.editorial }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-[10px] border border-[#E9D5B5]/18 bg-[#1B0D14] text-[#FFF7F0] shadow-[var(--shadow-paper)] lg:grid lg:grid-cols-12"
+            className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-[10px] border border-[#3D6A96]/25 bg-[#F7FAFD] text-[#122336] shadow-[var(--shadow-paper)] lg:grid lg:grid-cols-12"
           >
-            {/* Top bar on mobile / floating controls */}
-            <div className="flex items-center justify-between border-b border-[#E9D5B5]/12 px-4 py-3 lg:hidden">
-              <span className="text-xs tracking-[0.22em] text-[#E9D5B5]">
+            {/* Top bar on mobile */}
+            <div className="flex items-center justify-between border-b border-[#3D6A96]/15 px-4 py-3 lg:hidden">
+              <span className="text-xs tracking-[0.22em] text-[#3D6A96]">
                 {formatCounter(activeIndex, memories.length)}
               </span>
               <button
@@ -112,14 +112,14 @@ export function MemoryDialog({
                 type="button"
                 onClick={onClose}
                 aria-label="Close memory viewer"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E9D5B5]/20 text-[#FFF7F0] transition-colors hover:border-[#E9D5B5]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3D6A96]/25 text-[#122336] transition-colors hover:border-[#3D6A96]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Media frame */}
-            <div className="relative flex min-h-[42vh] flex-1 items-center justify-center bg-[#120A0E] p-3 sm:p-5 lg:col-span-7 lg:min-h-[68vh]">
+            <div className="relative flex min-h-[42vh] flex-1 items-center justify-center bg-[#EAF2FA] p-3 sm:p-5 lg:col-span-7 lg:min-h-[68vh]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeMemory.id}
@@ -152,10 +152,10 @@ export function MemoryDialog({
             </div>
 
             {/* Story & controls panel */}
-            <div className="flex flex-col justify-between overflow-y-auto p-6 sm:p-8 lg:col-span-5">
+            <div className="flex flex-col justify-between overflow-y-auto bg-[#FDFEFF] p-6 sm:p-8 lg:col-span-5">
               <div>
                 <div className="hidden items-center justify-between lg:flex">
-                  <span className="text-xs tracking-[0.26em] text-[#E9D5B5]">
+                  <span className="text-xs tracking-[0.26em] text-[#3D6A96]">
                     {formatCounter(activeIndex, memories.length)}
                   </span>
                   <button
@@ -163,7 +163,7 @@ export function MemoryDialog({
                     type="button"
                     onClick={onClose}
                     aria-label="Close memory viewer"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E9D5B5]/20 text-[#FFF7F0] transition-colors hover:border-[#E9D5B5]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3D6A96]/25 text-[#122336] transition-colors hover:border-[#3D6A96]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -178,21 +178,21 @@ export function MemoryDialog({
                     transition={{ duration: 0.28, ease: MOTION_EASE.out }}
                     className="lg:mt-8"
                   >
-                    <h3 className="font-display text-2xl leading-tight text-[#FFF7F0] sm:text-3xl">
+                    <h3 className="font-display text-2xl leading-tight text-[#122336] sm:text-3xl">
                       {activeMemory.title}
                     </h3>
 
                     {(activeMemory.date || activeMemory.location) && (
-                      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs tracking-[0.08em] text-[#B8A5AA]">
+                      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs tracking-[0.08em] text-[#597087]">
                         {activeMemory.date && (
                           <span className="inline-flex items-center gap-1.5">
-                            <Calendar className="h-3.5 w-3.5 text-[#D89BA8]" />
+                            <Calendar className="h-3.5 w-3.5 text-[#3D6A96]" />
                             {activeMemory.date}
                           </span>
                         )}
                         {activeMemory.location && (
                           <span className="inline-flex items-center gap-1.5">
-                            <MapPin className="h-3.5 w-3.5 text-[#D89BA8]" />
+                            <MapPin className="h-3.5 w-3.5 text-[#3D6A96]" />
                             {activeMemory.location}
                           </span>
                         )}
@@ -201,12 +201,12 @@ export function MemoryDialog({
 
                     <div className="editorial-rule my-5" />
 
-                    <p className="text-sm leading-[1.8] text-[#FFF7F0]/86 sm:text-base">
+                    <p className="text-sm leading-[1.8] text-[#354C63] sm:text-base">
                       {activeMemory.description}
                     </p>
 
                     {activeMemory.note && (
-                      <p className="mt-6 font-hand text-2xl text-[#D89BA8]">
+                      <p className="mt-6 font-hand text-2xl text-[#3D6A96]">
                         &ldquo;{activeMemory.note}&rdquo;
                       </p>
                     )}
@@ -215,7 +215,7 @@ export function MemoryDialog({
               </div>
 
               {/* Next / Previous navigation */}
-              <div className="mt-8 flex items-center justify-between border-t border-[#E9D5B5]/12 pt-5">
+              <div className="mt-8 flex items-center justify-between border-t border-[#3D6A96]/14 pt-5">
                 <button
                   type="button"
                   onClick={() =>
@@ -223,13 +223,13 @@ export function MemoryDialog({
                       (activeIndex - 1 + memories.length) % memories.length
                     )
                   }
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E9D5B5]/22 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#FFF7F0] transition-colors hover:border-[#E9D5B5]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#3D6A96]/25 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#122336] transition-colors hover:border-[#3D6A96] hover:bg-[#EAF2FA]"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   Prev
                 </button>
 
-                <span className="text-[11px] text-[#B8A5AA] sm:hidden">
+                <span className="text-[11px] text-[#597087] sm:hidden">
                   Swipe or tap
                 </span>
 
@@ -238,7 +238,7 @@ export function MemoryDialog({
                   onClick={() =>
                     onChangeIndex((activeIndex + 1) % memories.length)
                   }
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E9D5B5]/22 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#FFF7F0] transition-colors hover:border-[#E9D5B5]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#3D6A96]/25 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#122336] transition-colors hover:border-[#3D6A96] hover:bg-[#EAF2FA]"
                 >
                   Next
                   <ChevronRight className="h-3.5 w-3.5" />

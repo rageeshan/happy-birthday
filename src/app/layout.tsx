@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#260D17",
+  themeColor: "#EAF2FA",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -70,7 +70,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${inter.variable} ${caveat.variable}`}
     >
-      <body className="bg-[#160F13] text-[#FFF7F0] antialiased selection:bg-[#D89BA8]/30">
+      <body className="bg-[#F7FAFD] text-[#122336] antialiased selection:bg-[#7BA3CC]/30">
         {children}
       </body>
     </html>

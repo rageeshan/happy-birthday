@@ -1,24 +1,26 @@
 :root {
-  /* Color System */
-  --color-burgundy: #260d17;
-  --color-burgundy-deep: #1a0910;
-  --color-rose: #7a3047;
-  --color-dusty-pink: #d89ba8;
-  --color-blush: #f2ccd2;
-  --color-ivory: #fff7f0;
-  --color-ivory-warm: #f8ede3;
-  --color-champagne: #e9d5b5;
-  --color-near-black: #160f13;
-  --color-muted-dark: #b8a5aa;
-  --color-muted-light: #6d4e57;
+  /* Light Blue Romantic Color System */
+  --color-porcelain: #f7fafd;
+  --color-mist: #eaf2fa;
+  --color-sky-soft: #dce9f7;
+  --color-paper: #fdfeff;
+  --color-blue-accent: #3d6a96;
+  --color-blue-soft: #7ba3cc;
+  --color-blue-blush: #c7dcf0;
+  --color-navy: #122336;
+  --color-twilight: #16293d;
+  --color-slate-ink: #354c63;
+  --color-muted-light: #597087;
+  --color-muted-dark: #b9cde2;
+  --color-champagne: #d8c3a5;
 
   /* Semantic Surfaces & Borders */
-  --surface-dark: var(--color-near-black);
-  --surface-wine: var(--color-burgundy);
-  --surface-paper: var(--color-ivory);
-  --surface-paper-alt: var(--color-ivory-warm);
-  --border-dark: rgba(233, 213, 181, 0.16);
-  --border-light: rgba(122, 48, 71, 0.18);
+  --surface-porcelain: var(--color-porcelain);
+  --surface-mist: var(--color-mist);
+  --surface-sky: var(--color-sky-soft);
+  --surface-paper: var(--color-paper);
+  --border-light: rgba(61, 106, 150, 0.16);
+  --border-soft: rgba(61, 106, 150, 0.24);
 
   /* Typography */
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
@@ -38,12 +40,12 @@
   --radius-pill: 9999px;
 
   /* Shadows */
-  --shadow-print: 0 18px 44px -18px rgba(22, 15, 19, 0.42),
-    0 2px 10px -2px rgba(22, 15, 19, 0.18);
-  --shadow-paper: 0 28px 65px -24px rgba(16, 7, 11, 0.65),
-    0 4px 16px -4px rgba(16, 7, 11, 0.35);
-  --shadow-envelope: 0 16px 38px -16px rgba(38, 13, 23, 0.22),
-    0 1px 4px rgba(38, 13, 23, 0.08);
+  --shadow-print: 0 18px 42px -18px rgba(18, 35, 54, 0.2),
+    0 2px 10px -2px rgba(18, 35, 54, 0.08);
+  --shadow-paper: 0 26px 60px -24px rgba(18, 35, 54, 0.24),
+    0 4px 16px -4px rgba(61, 106, 150, 0.12);
+  --shadow-envelope: 0 14px 34px -14px rgba(18, 35, 54, 0.15),
+    0 1px 4px rgba(61, 106, 150, 0.08);
 
   /* Motion Tokens */
   --duration-fast: 200ms;

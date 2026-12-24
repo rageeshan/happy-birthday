@@ -3,8 +3,8 @@
 
 @layer base {
   html {
-    background-color: var(--color-near-black);
-    color: var(--color-ivory);
+    background-color: var(--color-porcelain);
+    color: var(--color-navy);
     font-family: var(--font-body);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -13,20 +13,20 @@
   }
 
   body {
-    background-color: var(--color-near-black);
-    color: var(--color-ivory);
+    background-color: var(--color-porcelain);
+    color: var(--color-navy);
     overflow-x: clip;
     min-height: 100dvh;
     line-height: 1.65;
   }
 
   ::selection {
-    background-color: rgba(216, 155, 168, 0.35);
-    color: var(--color-ivory);
+    background-color: rgba(123, 163, 204, 0.35);
+    color: var(--color-navy);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-champagne);
+    outline: 2px solid var(--color-blue-accent);
     outline-offset: 3px;
   }
 }
@@ -46,48 +46,64 @@
 
 /* Subtle organic film grain overlay */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
 
-/* Warm cotton paper texture for ivory sections */
+/* Airy porcelain-white surface with soft sky and champagne light */
 .paper-surface {
-  background-color: var(--color-ivory);
+  background-color: var(--color-porcelain);
   background-image: radial-gradient(
-      circle at 18% 12%,
-      rgba(233, 213, 181, 0.28),
+      circle at 16% 12%,
+      rgba(199, 220, 240, 0.38),
       transparent 48%
     ),
     radial-gradient(
-      circle at 85% 84%,
-      rgba(242, 204, 210, 0.22),
-      transparent 52%
+      circle at 86% 82%,
+      rgba(216, 195, 165, 0.18),
+      transparent 50%
     );
-  color: var(--color-near-black);
+  color: var(--color-navy);
 }
 
-/* Subtle editorial dark burgundy ambient glow */
-.wine-surface {
-  background-color: var(--color-burgundy);
+/* Soft powder-blue editorial surface */
+.mist-surface {
+  background-color: var(--color-mist);
   background-image: radial-gradient(
       circle at 22% 18%,
-      rgba(122, 48, 71, 0.34),
+      rgba(253, 254, 255, 0.72),
       transparent 52%
     ),
     radial-gradient(
-      circle at 82% 78%,
-      rgba(233, 213, 181, 0.08),
-      transparent 48%
+      circle at 82% 80%,
+      rgba(123, 163, 204, 0.18),
+      transparent 52%
     );
-  color: var(--color-ivory);
+  color: var(--color-navy);
 }
 
-/* Soft vignette for cinematic frames */
+/* Slightly deeper dreamy sky-wash surface for envelopes and letter framing */
+.sky-surface {
+  background-color: var(--color-sky-soft);
+  background-image: radial-gradient(
+      circle at 25% 15%,
+      rgba(247, 250, 253, 0.65),
+      transparent 54%
+    ),
+    radial-gradient(
+      circle at 80% 85%,
+      rgba(123, 163, 204, 0.22),
+      transparent 50%
+    );
+  color: var(--color-navy);
+}
+
+/* Soft vignette for light-blue hero */
 .vignette-overlay {
   background: radial-gradient(
     ellipse at center,
-    transparent 45%,
-    rgba(16, 9, 13, 0.62) 100%
+    transparent 48%,
+    rgba(220, 233, 247, 0.55) 100%
   );
 }
 
@@ -97,8 +113,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(233, 213, 181, 0.35) 20%,
-    rgba(233, 213, 181, 0.35) 80%,
+    rgba(61, 106, 150, 0.26) 20%,
+    rgba(61, 106, 150, 0.26) 80%,
     transparent
   );
 }
@@ -108,8 +124,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(122, 48, 71, 0.24) 20%,
-    rgba(122, 48, 71, 0.24) 80%,
+    rgba(61, 106, 150, 0.24) 20%,
+    rgba(61, 106, 150, 0.24) 80%,
     transparent
   );
 }

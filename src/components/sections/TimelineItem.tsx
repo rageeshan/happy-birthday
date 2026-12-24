@@ -30,14 +30,12 @@ export function TimelineItem({ milestone, index }: TimelineItemProps) {
       {/* Active milestone node dot */}
       <span
         aria-hidden="true"
-        className="absolute top-3 left-0 flex h-4 w-4 -translate-x-[7px] items-center justify-center rounded-full border border-[#E9D5B5]/70 bg-[#160F13] lg:left-1/2 lg:-translate-x-1/2"
+        className="absolute top-3 left-0 flex h-4 w-4 -translate-x-[7px] items-center justify-center rounded-full border border-[#3D6A96]/60 bg-[#F7FAFD] lg:left-1/2 lg:-translate-x-1/2"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-[#D89BA8]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#3D6A96]" />
       </span>
 
-      <div
-        className={`grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12`}
-      >
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Text column */}
         <div
           className={`lg:col-span-5 ${
@@ -51,25 +49,25 @@ export function TimelineItem({ milestone, index }: TimelineItemProps) {
               isReversed ? "lg:justify-start" : "lg:justify-end"
             }`}
           >
-            <span className="text-[11px] uppercase tracking-[0.26em] text-[#E9D5B5]">
+            <span className="text-[11px] uppercase tracking-[0.26em] text-[#3D6A96]">
               {milestone.chapter}
             </span>
-            <span className="h-[1px] w-6 bg-[#E9D5B5]/35" />
-            <span className="text-xs tracking-[0.1em] text-[#B8A5AA]">
+            <span className="h-[1px] w-6 bg-[#3D6A96]/35" />
+            <span className="text-xs tracking-[0.1em] text-[#597087]">
               {milestone.dateLabel}
             </span>
           </div>
 
-          <h3 className="mt-3 font-display text-2xl font-normal leading-snug text-[#FFF7F0] sm:text-3xl">
+          <h3 className="mt-3 font-display text-2xl font-normal leading-snug text-[#122336] sm:text-3xl">
             {milestone.title}
           </h3>
 
-          <p className="mt-3 text-sm leading-[1.8] text-[#B8A5AA] sm:text-base">
+          <p className="mt-3 text-sm leading-[1.8] text-[#354C63] sm:text-base">
             {milestone.description}
           </p>
 
           {milestone.annotation && (
-            <p className="mt-4 font-hand text-xl text-[#D89BA8]">
+            <p className="mt-4 font-hand text-xl text-[#3D6A96]">
               {milestone.annotation}
             </p>
           )}
@@ -81,7 +79,7 @@ export function TimelineItem({ milestone, index }: TimelineItemProps) {
             isReversed ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-8"
           }`}
         >
-          <div className="overflow-hidden border border-[#E9D5B5]/14 bg-[#1B0D14] p-2 shadow-[var(--shadow-print)]">
+          <div className="overflow-hidden border border-[#3D6A96]/15 bg-[#FDFEFF] p-2 shadow-[var(--shadow-print)]">
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <SafeImage
                 src={milestone.image}

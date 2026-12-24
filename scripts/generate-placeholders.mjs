@@ -5,12 +5,12 @@ import sharp from "sharp";
 const ROOT = process.cwd();
 
 const PALETTES = [
-  { bg1: "#1c0b12", bg2: "#4d1d30", glow: "#e9d5b5", accent: "#d89ba8" },
-  { bg1: "#260d17", bg2: "#6b2840", glow: "#f2ccd2", accent: "#e9d5b5" },
-  { bg1: "#160f13", bg2: "#3b1726", glow: "#d89ba8", accent: "#fff7f0" },
-  { bg1: "#2a121b", bg2: "#7a3047", glow: "#e9d5b5", accent: "#f2ccd2" },
-  { bg1: "#1b1016", bg2: "#542235", glow: "#f2ccd2", accent: "#e9d5b5" },
-  { bg1: "#220e17", bg2: "#5e243a", glow: "#e9d5b5", accent: "#d89ba8" },
+  { bg1: "#EDF4FB", bg2: "#C7DCF0", glow: "#FDFEFF", accent: "#3D6A96", ink: "#122336" },
+  { bg1: "#E4EFFA", bg2: "#B9D4EE", glow: "#FFFDF9", accent: "#2D5782", ink: "#122336" },
+  { bg1: "#F2F7FC", bg2: "#D1E2F4", glow: "#D8C3A5", accent: "#3D6A96", ink: "#122336" },
+  { bg1: "#E8F1FA", bg2: "#C2D8EE", glow: "#FDFEFF", accent: "#456F99", ink: "#122336" },
+  { bg1: "#EEF5FC", bg2: "#CBE0F4", glow: "#E9D9C3", accent: "#355E87", ink: "#122336" },
+  { bg1: "#E5EFF9", bg2: "#BCD5ED", glow: "#FDFEFF", accent: "#3D6A96", ink: "#122336" },
 ];
 
 const ASSETS = [
@@ -190,14 +190,14 @@ function createPlaceholderSvg(asset) {
   const pal = PALETTES[asset.palette % PALETTES.length];
   const { w, h, label, title, subtitle } = asset;
   const cx1 = Math.round(w * 0.28);
-  const cy1 = Math.round(h * 0.34);
+  const cy1 = Math.round(h * 0.32);
   const cx2 = Math.round(w * 0.76);
-  const cy2 = Math.round(h * 0.68);
-  const r1 = Math.round(Math.min(w, h) * 0.55);
+  const cy2 = Math.round(h * 0.7);
+  const r1 = Math.round(Math.min(w, h) * 0.56);
   const r2 = Math.round(Math.min(w, h) * 0.48);
-  const titleSize = Math.round(Math.min(w, h) * 0.044);
+  const titleSize = Math.round(Math.min(w, h) * 0.043);
   const labelSize = Math.round(Math.min(w, h) * 0.017);
-  const subSize = Math.round(Math.min(w, h) * 0.019);
+  const subSize = Math.round(Math.min(w, h) * 0.0185);
   const pad = Math.round(Math.min(w, h) * 0.045);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
@@ -205,15 +205,15 @@ function createPlaceholderSvg(asset) {
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${pal.bg1}" />
       <stop offset="55%" stop-color="${pal.bg2}" />
-      <stop offset="100%" stop-color="#140c11" />
+      <stop offset="100%" stop-color="#DCE9F7" />
     </linearGradient>
     <radialGradient id="leak1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${pal.glow}" stop-opacity="0.28" />
-      <stop offset="60%" stop-color="${pal.accent}" stop-opacity="0.08" />
+      <stop offset="0%" stop-color="${pal.glow}" stop-opacity="0.78" />
+      <stop offset="65%" stop-color="${pal.glow}" stop-opacity="0.18" />
       <stop offset="100%" stop-color="${pal.bg1}" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="leak2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${pal.accent}" stop-opacity="0.22" />
+      <stop offset="0%" stop-color="#D8C3A5" stop-opacity="0.28" />
       <stop offset="100%" stop-color="${pal.bg1}" stop-opacity="0" />
     </radialGradient>
   </defs>
@@ -223,16 +223,16 @@ function createPlaceholderSvg(asset) {
   <circle cx="${cx2}" cy="${cy2}" r="${r2}" fill="url(#leak2)" />
 
   <!-- Delicate editorial film frame -->
-  <rect x="${pad}" y="${pad}" width="${w - pad * 2}" height="${h - pad * 2}" fill="none" stroke="${pal.glow}" stroke-opacity="0.22" stroke-width="1.5" />
-  <circle cx="${Math.round(w / 2)}" cy="${Math.round(h * 0.44)}" r="${Math.round(Math.min(w, h) * 0.16)}" fill="none" stroke="${pal.glow}" stroke-opacity="0.18" stroke-width="1.2" />
-  <circle cx="${Math.round(w / 2)}" cy="${Math.round(h * 0.44)}" r="${Math.round(Math.min(w, h) * 0.24)}" fill="none" stroke="${pal.accent}" stroke-opacity="0.11" stroke-width="1" stroke-dasharray="4 8" />
+  <rect x="${pad}" y="${pad}" width="${w - pad * 2}" height="${h - pad * 2}" fill="none" stroke="${pal.accent}" stroke-opacity="0.25" stroke-width="1.5" />
+  <circle cx="${Math.round(w / 2)}" cy="${Math.round(h * 0.43)}" r="${Math.round(Math.min(w, h) * 0.16)}" fill="none" stroke="${pal.accent}" stroke-opacity="0.22" stroke-width="1.2" />
+  <circle cx="${Math.round(w / 2)}" cy="${Math.round(h * 0.43)}" r="${Math.round(Math.min(w, h) * 0.24)}" fill="none" stroke="${pal.accent}" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 8" />
 
   <!-- Minimalist star spark -->
-  <path d="M ${Math.round(w / 2)} ${Math.round(h * 0.44 - 18)} L ${Math.round(w / 2 + 4)} ${Math.round(h * 0.44 - 4)} L ${Math.round(w / 2 + 18)} ${Math.round(h * 0.44)} L ${Math.round(w / 2 + 4)} ${Math.round(h * 0.44 + 4)} L ${Math.round(w / 2)} ${Math.round(h * 0.44 + 18)} L ${Math.round(w / 2 - 4)} ${Math.round(h * 0.44 + 4)} L ${Math.round(w / 2 - 18)} ${Math.round(h * 0.44)} L ${Math.round(w / 2 - 4)} ${Math.round(h * 0.44 - 4)} Z" fill="${pal.glow}" fill-opacity="0.55" />
+  <path d="M ${Math.round(w / 2)} ${Math.round(h * 0.43 - 18)} L ${Math.round(w / 2 + 4)} ${Math.round(h * 0.43 - 4)} L ${Math.round(w / 2 + 18)} ${Math.round(h * 0.43)} L ${Math.round(w / 2 + 4)} ${Math.round(h * 0.43 + 4)} L ${Math.round(w / 2)} ${Math.round(h * 0.43 + 18)} L ${Math.round(w / 2 - 4)} ${Math.round(h * 0.43 + 4)} L ${Math.round(w / 2 - 18)} ${Math.round(h * 0.43)} L ${Math.round(w / 2 - 4)} ${Math.round(h * 0.43 - 4)} Z" fill="${pal.accent}" fill-opacity="0.45" />
 
-  <text x="${Math.round(w / 2)}" y="${Math.round(h * 0.67)}" text-anchor="middle" fill="${pal.glow}" fill-opacity="0.72" font-family="Georgia, serif" font-size="${labelSize}" letter-spacing="5">${escapeXml(label)}</text>
-  <text x="${Math.round(w / 2)}" y="${Math.round(h * 0.73)}" text-anchor="middle" fill="#FFF7F0" fill-opacity="0.92" font-family="Georgia, serif" font-style="italic" font-size="${titleSize}">${escapeXml(title)}</text>
-  <text x="${Math.round(w / 2)}" y="${Math.round(h * 0.78)}" text-anchor="middle" fill="#E9D5B5" fill-opacity="0.56" font-family="Helvetica, Arial, sans-serif" font-size="${subSize}">${escapeXml(subtitle)}</text>
+  <text x="${Math.round(w / 2)}" y="${Math.round(h * 0.66)}" text-anchor="middle" fill="${pal.accent}" fill-opacity="0.88" font-family="Georgia, serif" font-size="${labelSize}" letter-spacing="5">${escapeXml(label)}</text>
+  <text x="${Math.round(w / 2)}" y="${Math.round(h * 0.72)}" text-anchor="middle" fill="${pal.ink}" fill-opacity="0.92" font-family="Georgia, serif" font-style="italic" font-size="${titleSize}">${escapeXml(title)}</text>
+  <text x="${Math.round(w / 2)}" y="${Math.round(h * 0.77)}" text-anchor="middle" fill="${pal.accent}" fill-opacity="0.72" font-family="Helvetica, Arial, sans-serif" font-size="${subSize}">${escapeXml(subtitle)}</text>
 </svg>`;
 }
 
@@ -243,7 +243,7 @@ async function run() {
     const svgBuffer = Buffer.from(createPlaceholderSvg(asset));
     await sharp(svgBuffer).webp({ quality: 86 }).toFile(absPath);
   }
-  console.log(`Generated ${ASSETS.length} local WebP placeholder images.`);
+  console.log(`Generated ${ASSETS.length} light-blue local WebP placeholder images.`);
 }
 
 run().catch((err) => {

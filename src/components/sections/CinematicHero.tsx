@@ -23,7 +23,7 @@ export function CinematicHero() {
     <section
       id="hero"
       aria-label="Opening scene"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#160F13] pt-24 pb-10 text-[#FFF7F0]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#EAF2FA] pt-24 pb-10 text-[#122336]"
     >
       {/* Background photograph with subtle desktop parallax */}
       <div className="absolute inset-0">
@@ -40,10 +40,10 @@ export function CinematicHero() {
           />
         </ParallaxImage>
 
-        {/* Cinematic dark gradient & soft vignette for text legibility */}
+        {/* Airy light-blue mist overlay for bright editorial legibility */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#160F13]/75 via-[#160F13]/35 to-[#160F13]/92"
+          className="absolute inset-0 bg-gradient-to-b from-[#EAF2FA]/85 via-[#F7FAFD]/58 to-[#F7FAFD]/95"
         />
         <div
           aria-hidden="true"
@@ -51,21 +51,21 @@ export function CinematicHero() {
         />
         <div
           aria-hidden="true"
-          className="film-grain pointer-events-none absolute inset-0 opacity-[0.035]"
+          className="film-grain pointer-events-none absolute inset-0 opacity-[0.025]"
         />
       </div>
 
       {/* Top editorial annotations */}
-      <div className="safe-px relative z-10 mx-auto flex w-full max-w-[78rem] items-center justify-between pt-4 text-[11px] uppercase tracking-[0.26em] text-[#E9D5B5]/85">
-        <span className="font-hand text-lg tracking-normal text-[#F2CCD2] normal-case sm:text-xl">
+      <div className="safe-px relative z-10 mx-auto flex w-full max-w-[78rem] items-center justify-between pt-4 text-[11px] uppercase tracking-[0.26em] text-[#3D6A96]">
+        <span className="font-hand text-lg tracking-normal text-[#3D6A96] normal-case sm:text-xl">
           Chapter 01 &mdash; Us.
         </span>
         {siteConfig.relationshipStartDate.trim() ? (
-          <span className="hidden sm:inline text-[#E9D5B5]/75">
+          <span className="hidden sm:inline text-[#354C63]">
             Since {siteConfig.relationshipStartDate.slice(0, 10)}
           </span>
         ) : (
-          <span className="hidden sm:inline text-[#E9D5B5]/75">
+          <span className="hidden sm:inline text-[#354C63]">
             {siteConfig.websiteName}
           </span>
         )}
@@ -78,7 +78,7 @@ export function CinematicHero() {
             initial={prefersReduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: MOTION_EASE.out }}
-            className="mb-5 text-[11px] uppercase tracking-[0.3em] text-[#E9D5B5] sm:text-xs"
+            className="mb-5 text-[11px] uppercase tracking-[0.3em] text-[#3D6A96] sm:text-xs"
           >
             {hasName
               ? `FOR MY FAVORITE PERSON, ${siteConfig.girlfriendName.toUpperCase()}`
@@ -91,15 +91,15 @@ export function CinematicHero() {
             lines={["Almost two months.", "So many little moments."]}
             italicLineIndices={[1]}
             delay={0.2}
-            className="font-display text-[clamp(2.75rem,7vw,5.75rem)] font-light leading-[1.03] tracking-[-0.02em] text-[#FFF7F0]"
-            lineClassName="last:text-[#E9D5B5]"
+            className="font-display text-[clamp(2.75rem,7vw,5.75rem)] font-light leading-[1.03] tracking-[-0.02em] text-[#122336]"
+            lineClassName="last:text-[#3D6A96]"
           />
 
           <motion.p
             initial={prefersReduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.65, ease: MOTION_EASE.out }}
-            className="mt-7 max-w-xl text-base leading-relaxed text-[#FFF7F0]/86 sm:text-lg"
+            className="mt-7 max-w-xl text-base leading-relaxed text-[#354C63] sm:text-lg"
           >
             And somehow, every day with you has become something I look forward
             to.
@@ -112,15 +112,15 @@ export function CinematicHero() {
         <button
           type="button"
           onClick={() => scrollTo("#beginning", -16)}
-          className="group inline-flex items-center gap-3 text-left text-xs uppercase tracking-[0.24em] text-[#E9D5B5]/85 transition-colors hover:text-[#FFF7F0]"
+          className="group inline-flex items-center gap-3 text-left text-xs uppercase tracking-[0.24em] text-[#3D6A96] transition-colors hover:text-[#122336]"
         >
-          <span className="animate-gentle-float inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E9D5B5]/35 bg-[#160F13]/40 backdrop-blur-sm transition-colors group-hover:border-[#E9D5B5]">
+          <span className="animate-gentle-float inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#3D6A96]/35 bg-[#FDFEFF]/75 backdrop-blur-sm transition-colors group-hover:border-[#3D6A96]">
             <ArrowDown className="h-3.5 w-3.5" />
           </span>
           <span>Scroll to begin</span>
         </button>
 
-        <span className="hidden font-hand text-lg text-[#D89BA8]/85 sm:inline">
+        <span className="hidden font-hand text-lg text-[#3D6A96] sm:inline">
           this little website is about us.
         </span>
       </div>

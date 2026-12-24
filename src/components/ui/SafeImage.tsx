@@ -28,12 +28,12 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#260D17] via-[#3A1726] to-[#160F13] p-6 text-center text-[#E9D5B5]/80 ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#EAF2FA] via-[#DCE9F7] to-[#C7DCF0] p-6 text-center text-[#122336]/85 ${className}`}
       >
         <span className="font-display text-lg italic tracking-wide">
           {fallbackLabel || alt}
         </span>
-        <span className="mt-2 text-xs uppercase tracking-[0.2em] text-[#B8A5AA]">
+        <span className="mt-2 text-xs uppercase tracking-[0.2em] text-[#597087]">
           Add photo to {src}
         </span>
       </div>
