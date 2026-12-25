@@ -58,7 +58,7 @@ export const memories: Memory[] = [
       "Even a completely normal day turns into something I remember simply because you were part of it.",
     date: "[Replace Date]",
     location: "[Replace Place]",
-    image: "/images/memories/memory-4.JPG",
+    image: "/images/memories/memory-4.jpg",
     alt: "Placeholder memory 4 — Ordinary day that felt special",
     note: "ordinary day, favorite company.",
     orientation: "portrait",
